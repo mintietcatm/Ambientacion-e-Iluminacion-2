@@ -1,0 +1,14 @@
+Corrección de la ventana de la captura del usuario.
+
+La escena contiene 38 superficies que usan el material FakeInterior:
+34 GalaxyWindow del prefab y cuatro ventanas sueltas llamadas Quad (2),
+Quad (3), Quad (4) y Quad (5). Estas cuatro no heredaron GalaxyBackdrop.
+
+Se añadió GalaxyBackdrop a las cuatro ventanas sueltas y se guardó la escena.
+Se comprobó la misma vista de Scene View del usuario:
+- vista-usuario-antes.png muestra el cielo y el horizonte a través del hueco.
+- vista-usuario-corregida.png muestra Galaxy.psd en esa misma ventana.
+
+El validador ahora busca por material compartido, no por nombre de objeto,
+y falla si alguna ventana carece de GalaxyBackdrop.
+Resultado: 38 superficies, ninguna sin fondo; XP-40 y XP-25 PASS.

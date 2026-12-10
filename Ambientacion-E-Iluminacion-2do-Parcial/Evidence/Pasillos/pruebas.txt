@@ -1,0 +1,9 @@
+Pruebas del generador de pasillos
+OK: instancias reales, materiales, mallas, colliders, transformaciones y ambos giros.
+OK: puertos contiguos y coordenadas de salida esperadas.
+OK: raycasts contra el suelo de todos los módulos (grupo trasladado y girado).
+OK: paso libre por el centro, ambos codos y las uniones entre módulos.
+OK: la revisión detecta uniones alteradas.
+OK: se rechaza un recorrido que vuelve sobre sí mismo.
+OK: deshacer y rehacer conservan la receta y todas las referencias.
+RESULTADO: todas las pruebas correctas. Falta comprobar visualmente el pasillo en la escena del juego.

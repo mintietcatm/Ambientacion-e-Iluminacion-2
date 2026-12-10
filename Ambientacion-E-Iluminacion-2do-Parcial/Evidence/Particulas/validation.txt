@@ -1,0 +1,8 @@
+Smoke Particle (2): vivas=21, límite=70, lifetime=2.2..3.6
+Brasas: vivas=7, límite=90, lifetime=0.45..1.25
+Smoke Particle: vivas=20, límite=70, lifetime=2.2..3.6
+Humo suave: vivas=19, límite=70, lifetime=2.2..3.6
+Particle System: vivas=10, límite=90, lifetime=0.45..1.25
+Particle System (1): vivas=9, límite=90, lifetime=0.45..1.25
+Smoke Particle (1): vivas=32, límite=90, lifetime=0.7..1.15
+Errores de shader: 0

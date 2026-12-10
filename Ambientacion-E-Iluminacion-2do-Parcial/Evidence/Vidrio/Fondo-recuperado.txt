@@ -1,0 +1,22 @@
+Corrección posterior: conservar galaxia y transparencia a la vez.
+
+GalaxyWindow ahora tiene dos capas en el prefab compartido:
+- Superficie original: vidrio transparente, Glass Opacity .10, con marcos.
+  Su emisión de galaxia está apagada para no superponer dos fondos.
+- GalaxyBackdrop: misma malla, sin collider ni sombras, con un material
+  opaco independiente que dibuja Galaxy.psd y su profundidad. Intensidad 3.
+
+Ambas capas comparten plano y pivot: solo el fondo escribe profundidad,
+el vidrio se mezcla después con ZWrite desactivado. Así no se introduce
+el fondo dentro de las paredes ni se altera la variación por posición.
+Las 34 instancias reciben el fondo desde GalaxyWindow.prefab.
+
+La configuración de este archivo reemplaza la descripción anterior de una
+sola capa en README.txt. La captura final es vidrio-con-galaxia.png.
+Los validadores ahora dibujan ambas capas, igual que el prefab real.
+
+Validación final Unity 6000.4.9f1:
+XP-25 PASS: tres ángulos y tres profundidades.
+XP-40 PASS: 34 vistas distintas; diferencia mínima .007588445;
+repetición 0; diferencia al cambiar ángulo .2053591.
+Ambos shaders soportados, sin errores de compilación de shader.

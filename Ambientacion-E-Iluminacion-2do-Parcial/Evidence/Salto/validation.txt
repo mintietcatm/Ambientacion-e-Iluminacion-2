@@ -1,0 +1,2 @@
+PASS: teclado Espacio, salto 1, altura=1.327119, aterrizaje=6.024509
+PASS: segundo salto, altura=1.329005, aterrizaje=5.960028

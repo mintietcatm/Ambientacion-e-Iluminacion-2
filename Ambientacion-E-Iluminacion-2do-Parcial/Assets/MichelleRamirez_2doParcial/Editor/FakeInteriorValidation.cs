@@ -84,6 +84,7 @@ public static class FakeInteriorValidation
     static void Capture(Mesh mesh, Material material, float angle, string name, StringBuilder report)
     {
         var preview = new PreviewRenderUtility();
+        Material backdrop = null;
         try
         {
         preview.camera.fieldOfView = 35;
@@ -96,6 +97,14 @@ public static class FakeInteriorValidation
         preview.camera.transform.position = rotation * new Vector3(0,0,-4);
         preview.camera.transform.LookAt(Vector3.zero);
         preview.BeginStaticPreview(new Rect(0,0,512,512));
+        var backdropAsset = AssetDatabase.LoadAssetAtPath<Material>(Root + "GalaxyWindow_Backdrop.mat");
+        if (backdropAsset != null)
+        {
+            backdrop = new Material(backdropAsset);
+            backdrop.SetFloat("_Interior_Depth", material.GetFloat("_Interior_Depth"));
+            backdrop.SetTexture("_Window_Frame", material.GetTexture("_Window_Frame"));
+            preview.DrawMesh(mesh,Matrix4x4.identity,backdrop,0);
+        }
         preview.DrawMesh(mesh,Matrix4x4.identity,material,0);
         preview.Render(true);
         var image = preview.EndStaticPreview();
@@ -107,6 +116,10 @@ public static class FakeInteriorValidation
         UnityEngine.Object.DestroyImmediate(image);
         if (range < 0.01f) throw new Exception("Render uniforme: " + name);
         }
-        finally { preview.Cleanup(); }
+        finally
+        {
+            if (backdrop != null) UnityEngine.Object.DestroyImmediate(backdrop);
+            preview.Cleanup();
+        }
     }
 }

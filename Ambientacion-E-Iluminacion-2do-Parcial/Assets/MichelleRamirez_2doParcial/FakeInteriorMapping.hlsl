@@ -15,6 +15,23 @@ void FakeInteriorDirection_float(float2 UV, float3 ViewDirection, float Depth, o
     float3 distances = (raySign - origin) / safeRay;
     float distanceToWall = min(min(distances.x, distances.y), distances.z);
     Direction = origin + safeRay * max(distanceToWall, 0.0);
+
+    // XP-40: sample different regions of the SAME cubemap per window.
+    // HDRP matrices are camera-relative: recover the absolute object pivot so
+    // moving the camera cannot change the selected region. Round to centimetres
+    // to remove floating-point noise when HDRP subtracts/adds the camera origin.
+    // GalaxyWindow is not statically batched; each draw retains its own pivot.
+#if !defined(SHADERGRAPH_PREVIEW)
+    float3 pivot = GetAbsolutePositionWS(TransformObjectToWorld(float3(0.0, 0.0, 0.0)));
+    pivot = floor(pivot * 100.0 + 0.5) * 0.01;
+    float angle = dot(pivot, float3(0.73, 0.37, 1.17));
+    float sine, cosine;
+    sincos(angle, sine, cosine);
+    // Rotate only the lookup, AFTER ray/box intersection: keep parallax/depth
+    // and the window frame intact, without rolling the image or using time/RNG.
+    Direction.xz = float2(cosine * Direction.x - sine * Direction.z,
+                          sine * Direction.x + cosine * Direction.z);
+#endif
 }
 
 void FakeInteriorDirection_half(half2 UV, half3 ViewDirection, half Depth, out half3 Direction)
